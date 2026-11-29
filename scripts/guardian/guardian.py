@@ -253,6 +253,23 @@ def check_favicon() -> None:
             errores.append(f"{ruta} no entrega una imagen (¿página anti-bots del hosting?)")
 
 
+def check_nombre_sitio() -> None:
+    """La home debe declarar WebSite (nombre del sitio) y los 3 <link rel=icon>; Google los usa en el encabezado del resultado."""
+    c, _, _, cuerpo = curl(SITIO + "/")
+    html = str(cuerpo)
+    if c != 200:
+        return
+    if '"@type": "WebSite"' not in html and '"@type":"WebSite"' not in html:
+        errores.append("la home perdió el JSON-LD WebSite (nombre del sitio en Google)")
+    for href in ("/favicon.ico", "/assets/img/favicon.png", "/apple-touch-icon.png"):
+        if f'href="{href}"' not in html:
+            errores.append(f"la home no enlaza {href} en <head>")
+    # Indicador (no veredicto): la caché de favicons de Google debe dar 200 para el sitio, 404 = no lo guardó.
+    c2, _, _, _ = curl("https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=" + SITIO + "/&size=64")
+    if c2 != 200:
+        avisos.append(f"caché de favicons de Google (faviconV2) responde {c2}: Google aún no guardó el icono")
+
+
 def main() -> int:
     urls = check_robots_y_sitemap()
     with ThreadPoolExecutor(max_workers=CFG.get("hilos", 8)) as pool:
@@ -260,6 +277,7 @@ def main() -> int:
             errores.extend(fallos)
     check_plataforma()
     check_favicon()
+    check_nombre_sitio()
     check_archivos_ocultos()  # de último: dispara el WAF del hosting (ver arriba)
     print(f"Guardián — {SITIO} — {len(urls)} páginas del sitemap revisadas\n")
     for a in avisos:

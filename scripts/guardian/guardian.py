@@ -270,6 +270,31 @@ def check_nombre_sitio() -> None:
         avisos.append(f"caché de favicons de Google (faviconV2) responde {c2}: Google aún no guardó el icono")
 
 
+def check_contenido_seo() -> None:
+    """Las frases reales de Search Console (2026-12-15) deben seguir en title/cuerpo de cada página, y las preguntas
+    visibles deben ser las mismas que declara el FAQPage (si divergen, Google puede ignorar los datos estructurados)."""
+    for ruta, reglas in CFG.get("contenido_requerido", {}).items():
+        c, _, _, cuerpo = curl(SITIO + ruta)
+        html = str(cuerpo)
+        if c != 200 or es_desafio(html):
+            errores.append(f"{ruta}: no se pudo leer el contenido (HTTP {c})")
+            continue
+        titulo = re.search(r"<title>(.*?)</title>", html, re.S)
+        titulo = unescape(titulo.group(1)).lower() if titulo else ""
+        texto = unescape(html).lower()
+        for frase in reglas.get("title", []):
+            if frase.lower() not in titulo:
+                errores.append(f"{ruta}: el <title> ya no contiene «{frase}»")
+        for frase in reglas.get("cuerpo", []):
+            if frase.lower() not in texto:
+                errores.append(f"{ruta}: el contenido ya no contiene «{frase}»")
+        if reglas.get("faq_igual"):
+            visibles = html.count('class="value-item"')
+            declaradas = len(re.findall(r'"@type":\s*"Question"', html))
+            if visibles != declaradas:
+                errores.append(f"{ruta}: {visibles} preguntas visibles pero {declaradas} en el FAQPage (deben coincidir)")
+
+
 def main() -> int:
     urls = check_robots_y_sitemap()
     with ThreadPoolExecutor(max_workers=CFG.get("hilos", 8)) as pool:
@@ -278,6 +303,7 @@ def main() -> int:
     check_plataforma()
     check_favicon()
     check_nombre_sitio()
+    check_contenido_seo()
     check_archivos_ocultos()  # de último: dispara el WAF del hosting (ver arriba)
     print(f"Guardián — {SITIO} — {len(urls)} páginas del sitemap revisadas\n")
     for a in avisos:

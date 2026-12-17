@@ -36,21 +36,21 @@
 
   <url>
     <loc>https://www.sanaliayasociados.com/servicios/salud</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.sanaliayasociados.com/servicios/viajes</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.sanaliayasociados.com/servicios/vehiculos</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -117,7 +117,7 @@
   <!-- Blog -->
   <url>
     <loc>https://www.sanaliayasociados.com/blog/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -131,7 +131,7 @@
 
   <url>
     <loc>https://www.sanaliayasociados.com/blog/seguro-auto-por-ley-semi-full-todo-riesgo</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -160,6 +160,27 @@
   <url>
     <loc>https://www.sanaliayasociados.com/blog/dominicanos-sin-seguro</loc>
     <lastmod>2026-08-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.sanaliayasociados.com/blog/como-saber-si-tengo-seguro-medico</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.sanaliayasociados.com/blog/como-cotizar-seguro-de-vehiculo</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.sanaliayasociados.com/blog/cuando-es-obligatorio-el-seguro-de-viaje</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

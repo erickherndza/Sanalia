@@ -53,7 +53,12 @@
     "/servicios/vehiculos": {"title": ["seguro de auto"], "cuerpo": ["full cobertura", "seguro de carro"], "faq_igual": true},
     "/riesgos-generales": {"cuerpo": ["local comercial contra incendio"], "faq_igual": true},
     "/servicios/vida": {"cuerpo": ["seguro de vida con ahorro"], "faq_igual": true},
-    "/mascotas": {"cuerpo": ["seguro de salud para perros"], "faq_igual": true}
+    "/mascotas": {"cuerpo": ["seguro de salud para perros"], "faq_igual": true},
+    "/servicios/viajes": {"cuerpo": ["seguro de viaje y", "30,000 euros"], "faq_igual": true},
+    "/blog/seguro-auto-por-ley-semi-full-todo-riesgo": {"title": ["seguro de ley"], "cuerpo": ["ley 146-02", "ley 63-17"], "faq_igual": true},
+    "/blog/como-saber-si-tengo-seguro-medico": {"title": ["cómo saber si tengo seguro médico"], "cuerpo": ["consulta de afiliación"], "faq_igual": true},
+    "/blog/como-cotizar-seguro-de-vehiculo": {"title": ["cotizar un seguro de vehículo"], "cuerpo": ["deducible"], "faq_igual": true},
+    "/blog/cuando-es-obligatorio-el-seguro-de-viaje": {"title": ["seguro de viaje"], "cuerpo": ["30,000 euros"], "faq_igual": true}
   },
   "pausa_segundos": 0
 }
